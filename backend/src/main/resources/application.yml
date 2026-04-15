@@ -1,0 +1,88 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ai_chat_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password_here}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+
+  # Spring AI — OpenAI-compatible provider auto-configuration
+  ai:
+    openai:
+      api-key: ${AI_API_KEY}
+      base-url: ${app.ai.base-url:https://generativelanguage.googleapis.com/v1beta/openai/}
+      chat:
+        options:
+          model: ${app.ai.model:gemini-1.5-flash}
+          temperature: 0.7
+    retry:
+      max-attempts: 1
+
+app:
+  jwt:
+    # Valid Base64-encoded 256-bit secret (32 bytes). Change in production.
+    secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvckpXVEF1dGgxMjM0NTY3OA==}
+    expiration-ms: 86400000   # 24 hours
+
+  encryption:
+    enabled: true
+    key: ${APP_ENCRYPTION_KEY:V2h5U2hvdWxkSXRTb3VuZExpa2VBTHllTGV2ZWw=}
+    algorithm: AES/GCM/NoPadding
+
+  storage:
+    upload-dir: ./uploads
+    max-file-size-mb: 10
+    allowed-types:
+      - image/jpeg
+      - image/png
+      - image/gif
+      - image/webp
+      - application/pdf
+      - text/plain
+      - application/zip
+    base-url: http://localhost:8081/uploads
+
+  ai:
+    enabled: true
+    provider: gemini-openai-compatible
+    base-url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api-key: ${AI_API_KEY}
+    model: gemini-1.5-flash
+    timeout-ms: 30000
+
+  translation:
+    enabled: true                                    
+    provider: gemini                                 
+    base-url: https://libretranslate.com             
+    api-key: ${TRANSLATE_API_KEY:}                   
+    timeout-ms: 10000                                 
+    fallback-enabled: true                           
+    supported-languages:                             
+      - en
+      - hi
+      - es
+      - fr
+      - de
+      - auto                                         
+
+logging:
+  level:
+    com.aichat: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS messages (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    sender_id BIGINT NOT NULL,
+    receiver_id BIGINT NOT NULL,
+    content TEXT NULL,
+    message_type VARCHAR(10) NOT NULL DEFAULT 'TEXT',
+    media_url VARCHAR(512) NULL,
+    media_type VARCHAR(10) NULL,
+    timestamp DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    delivered BIT(1) NOT NULL DEFAULT b'0',
+    delivered_at DATETIME(6) NULL,
+    is_read BIT(1) NOT NULL DEFAULT b'0',
+    read_at DATETIME(6) NULL,
+    PRIMARY KEY (id),
+    KEY idx_msg_sender (sender_id),
+    KEY idx_msg_receiver (receiver_id),
+    KEY idx_msg_timestamp (timestamp),
+    CONSTRAINT fk_messages_sender FOREIGN KEY (sender_id) REFERENCES users (id),
+    CONSTRAINT fk_messages_receiver FOREIGN KEY (receiver_id) REFERENCES users (id)
+);

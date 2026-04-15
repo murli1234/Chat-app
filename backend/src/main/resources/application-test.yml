@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    open-in-view: false
+    database-platform: org.hibernate.dialect.H2Dialect
+  # Stub Spring AI config so auto-configuration does not fail in tests.
+  # ChatClient.Builder will not be registered with a dummy key,
+  # so AiService.chatClient stays null and fallback mode is used.
+  ai:
+    openai:
+      api-key: test-dummy-key
+      base-url: http://localhost:0   # unreachable — ensures no real HTTP calls
+
+app:
+  jwt:
+    secret: bXlTdXBlclNlY3JldEtleUZvckpXVEF1dGgxMjM0NTY3OA==
+    expiration-ms: 86400000
+  ai:
+    enabled: false   # always fallback in tests — no real provider needed
+  translation:
+    enabled: false   # always fallback in tests — no real provider needed
+    fallback-enabled: true

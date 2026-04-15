@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node / Frontend
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/*.local
+
+# Java / Backend
+**/target/
+**/*.class
+**/src/test/
+
+# Environment variables
+**/.env
+**/.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Postman
+*.postman_collection.json
